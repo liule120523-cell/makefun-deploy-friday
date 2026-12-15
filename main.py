@@ -30,6 +30,9 @@ def validate(entry: str) -> str:
         raise ValueError("entry must be 1 to 140 characters")
     if "\n" in entry:
         raise ValueError("entry must be one line")
+    # Concision, per the brief: the joke lands inside one short sentence.
+    if len(entry.split()) > 28:
+        raise ValueError("entry must stay tight")
     # Recognisable at once: a Friday deploy at a concrete clock time.
     for detail in ("deployed Friday at 4:58", "by 5:03", "214 clicks"):
         if detail not in entry:
